@@ -1,0 +1,12 @@
+{
+  "hosting": {
+    "site": "nathangawith-games",
+    "public": "docs",
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
