@@ -26,3 +26,6 @@ yarn-error.log*
 
 # launcher-generated
 /.env
+
+# Firebase CLI deploy cache
+.firebase/
