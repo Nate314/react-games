@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 
 const outDir = 'docs';
 
-// GitHub Pages serves 404.html for unknown paths; reuse index.html so deep links load the SPA.
+// Hosts without a rewrite rule serve 404.html for unknown paths; reuse index.html so deep links load the SPA.
 const spaFallback = (): Plugin => ({
     name: 'spa-404-fallback',
     apply: 'build',

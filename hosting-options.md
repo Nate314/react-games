@@ -1,22 +1,22 @@
 # Hosting options
 
-## Current: GitHub Pages serving `docs/`
+## Current: Firebase Hosting serving `docs/`
 
-Vite builds into `docs/` (`base: '/'`), Pages serves that folder, and `docs/CNAME` keeps the custom domain. `docs/404.html` is a copy of `index.html` so deep links work.
+Vite builds into `docs/` (`base: '/'`) and `.github/workflows/firebase-hosting.yml` deploys that folder on every push to `master`. The rewrite in `firebase.json` sends unknown paths to `index.html`, so deep links work.
 
-- Pros: no CI needed, works today, the live site is exactly what is committed.
+- Pros: works today, the live site is exactly what is committed.
 - Cons: build output lives in git, so every change adds noisy diffs, and someone must remember to rebuild and commit `docs/`.
 
-## Option 2: GitHub Actions deploy to Pages
+## Option 2: Build in the deploy workflow
 
-Remove `docs/` from git, add a workflow that runs `npm ci && npm run build` and deploys the artifact, then switch the Pages source to "GitHub Actions" in the repository settings.
+Remove `docs/` from git and give the workflow a `build-command` (`npm ci && npm run build`), as the other sites do.
 
 - Pros: clean history, the build is always fresh and reproducible.
-- Cons: needs a workflow and a settings change, and the CNAME must be preserved (via the custom domain setting or a file in the build). The build output directory must also stop being committed.
+- Cons: needs a workflow change, and the build output directory must stop being committed.
 
 ## Option 3: Docker only
 
-Run the nginx container somewhere else and drop Pages.
+Run the nginx container somewhere else and drop Firebase Hosting.
 
 - Pros: same image locally and in production, with security headers and CSP.
 - Cons: needs a host that runs containers, costs money or upkeep, and it would break the live site until DNS is moved.

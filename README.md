@@ -1,6 +1,6 @@
 # react-games
 
-A small static site of five browser games built with React 19, TypeScript and Vite: Flappy Finch, Floaty Stars, Game of Life, Snake and Tetris. It is served with GitHub Pages from the `docs/` folder.
+A small static site of five browser games built with React 19, TypeScript and Vite: Flappy Finch, Floaty Stars, Game of Life, Snake and Tetris. It is on Firebase Hosting at https://games.nathangawith.com/, served from the `docs/` folder.
 
 Every page has a header with the page title, a light and dark toggle (it follows your system setting until you use it, and the choice is saved only after that), and a back link: to the game menu from a game or the 404 page, and to nathangawith.com from the menu. Game pages also have a maximize button that hides the header and gives the game the full window; games resize live without restarting, and the small button at the top right brings the header back. Boards and sprites keep their own colors.
 
@@ -39,7 +39,7 @@ npm run dev
 
 ## Build output
 
-`npm run build` writes to `docs/` (emptying it first), which GitHub Pages serves. The build also copies `index.html` to `404.html` so deep links load the single page app. Commit the rebuilt `docs/` when you change the app. See `hosting-options.md` for alternatives.
+`npm run build` writes to `docs/` (emptying it first), which `.github/workflows/firebase-hosting.yml` deploys to Firebase Hosting on every push to `master`. Deep links load the single page app through the rewrite in `firebase.json`. Commit the rebuilt `docs/` when you change the app. See `hosting-options.md` for alternatives.
 
 ## Dependencies
 
